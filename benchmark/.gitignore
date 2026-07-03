@@ -1,0 +1,3 @@
+checkouts/
+Gemfile.master.lock
+Gemfile.pr.lock

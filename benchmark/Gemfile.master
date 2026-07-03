@@ -1,0 +1,4 @@
+source 'https://rubygems.org'
+
+gem 'fluentd', path: File.expand_path('checkouts/master', __dir__)
+gem 'benchmark-ips'
