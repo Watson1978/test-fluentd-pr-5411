@@ -1,0 +1,21 @@
+services:
+  fluentd:
+    build: ./fluentd
+    container_name: fluentd-pr5411
+    ports:
+      - "24224:24224"
+      - "24225:24225"
+    networks: [fluent_net]
+
+  # metadata retained (v5 default) + gzip => CompressedPackedForward.
+  # Sends the same input to both ports so skip=false vs skip=true can be compared.
+  fb-gzip:
+    image: fluent/fluent-bit:5.0.6@sha256:1abcf78fe8c9dee0c57fc2199693370a5a1f84e0af4716beddcd153b40cbbbb1
+    container_name: fb-gzip
+    depends_on: [fluentd]
+    volumes:
+      - ./fluent-bit-gzip.conf:/fluent-bit/etc/fluent-bit.conf:ro
+    networks: [fluent_net]
+
+networks:
+  fluent_net:
